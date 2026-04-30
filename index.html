@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta Comercial · EnLínea Solutions × Functional Burn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050508;
+    --bg-card: #0f0f18;
+    --bg-elevated: #14141f;
+    --bg-deep: #08080d;
+    --teal: #7fd3c2;
+    --teal-dark: #5ec4ac;
+    --teal-glow: rgba(127,211,194,0.3);
+    --orange: #f59e0b;
+    --orange-glow: rgba(245,158,11,0.3);
+    --text-light: #eeeef2;
+    --text: #c7c7d1;
+    --text-muted: #8888a0;
+    --text-dim: #5a5a65;
+    --border: rgba(255,255,255,0.06);
+    --border-hover: rgba(127,211,194,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--text-light);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .accent { color: var(--teal); }
+  .italic { font-style: italic; color: var(--teal); }
+
+  /* HERO */
+  .hero {
+    padding: 50px 48px 70px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #050508 0%, #0a0a14 50%, #101020 100%);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(127,211,194,0.07) 0%, transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(245,158,11,0.05) 0%, transparent 45%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(127,211,194,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(127,211,194,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 1140px; margin: 0 auto; position: relative; z-index: 2; }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 50px;
+  }
+  .hero-top .brand {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--teal);
+  }
+  .hero-top .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .hero-kicker {
+    display: inline-block;
+    padding: 6px 16px;
+    border: 1px solid rgba(127,211,194,0.3);
+    background: rgba(127,211,194,0.05);
+    border-radius: 50px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 28px;
+    font-weight: 600;
+  }
+
+  .hero-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 4.2rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text-light);
+    margin-bottom: 26px;
+    max-width: 880px;
+    letter-spacing: -0.02em;
+  }
+  .hero-title .accent {
+    background: linear-gradient(135deg, var(--teal) 0%, #a8e6cf 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-lead {
+    font-size: 1.08rem;
+    color: var(--text);
+    max-width: 680px;
+    line-height: 1.65;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+  .hero-lead strong { color: var(--text-light); font-weight: 600; }
+
+  /* About EnLínea */
+  .about {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 36px;
+    margin-bottom: 36px;
+    display: grid;
+    grid-template-columns: 1fr 2.2fr;
+    gap: 36px;
+    align-items: start;
+  }
+  .about-left { padding-right: 28px; border-right: 1px solid var(--border); }
+  .about-left .ae-label,
+  .about-right .ae-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .about-right .ae-label { color: var(--text-muted); }
+  .about-left h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 10px;
+    line-height: 1.15;
+  }
+  .about-left p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    font-weight: 300;
+  }
+  .services-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px 24px;
+  }
+  .svc-item { padding-left: 18px; position: relative; }
+  .svc-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 7px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 8px var(--teal-glow);
+  }
+  .svc-item h5 {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 3px;
+    line-height: 1.3;
+  }
+  .svc-item p {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+    font-weight: 300;
+  }
+
+  .hero-meta-row {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    font-family: 'Inter', sans-serif;
+  }
+  .hero-meta-row > div { display: flex; flex-direction: column; }
+  .hero-meta-row .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .hero-meta-row .val { color: var(--text-light); font-size: 0.92rem; font-weight: 500; }
+
+  /* SECTIONS */
+  .section { padding: 100px 48px; position: relative; }
+  .section-inner { max-width: 1140px; margin: 0 auto; }
+
+  .section-label {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .section-label::before { content: '// '; color: var(--text-dim); }
+
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.8rem;
+    line-height: 1.1;
+    margin-bottom: 18px;
+    font-weight: 700;
+    max-width: 820px;
+    color: var(--text-light);
+    letter-spacing: -0.01em;
+  }
+  .section-title .italic {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--teal), #a8e6cf);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .section-lead {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 720px;
+    line-height: 1.65;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+  .section-lead strong { color: var(--text); font-weight: 500; }
+
+  .divider-line { max-width: 1140px; margin: 0 auto; padding: 0 48px; }
+  .divider-line hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(127,211,194,0.2), transparent);
+  }
+
+  /* COMPONENTES · 3 COLUMNAS */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .comp-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  .comp-card:hover { border-color: var(--border-hover); }
+  .comp-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .comp-card.c01::before { background: linear-gradient(90deg, var(--teal), var(--teal-dark)); }
+  .comp-card.c02::before { background: linear-gradient(90deg, var(--orange), #f97316); }
+  .comp-card.c03::before { background: linear-gradient(90deg, #a8e6cf, var(--teal)); }
+
+  .comp-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .c01 .comp-tag { color: var(--teal); }
+  .c02 .comp-tag { color: var(--orange); }
+  .c03 .comp-tag { color: #a8e6cf; }
+
+  .comp-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--text-light);
+    margin-bottom: 10px;
+    line-height: 1.15;
+  }
+  .comp-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin-bottom: 22px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 300;
+  }
+  .comp-desc strong { color: var(--text); font-weight: 500; }
+
+  .comp-list { list-style: none; flex: 1; }
+  .comp-list li { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .comp-list li:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .comp-list .li-when {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .c01 .comp-list .li-when { color: var(--teal); }
+  .c02 .comp-list .li-when { color: var(--orange); }
+  .c03 .comp-list .li-when { color: #a8e6cf; }
+
+  .comp-list .li-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .comp-list .li-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* PLATAFORMAS NOTE */
+  .platforms-note {
+    background: rgba(127,211,194,0.06);
+    border: 1px solid rgba(127,211,194,0.2);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 20px;
+    font-size: 0.82rem;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .platforms-note strong { color: var(--teal); font-weight: 600; }
+
+  /* PRICING · CÓMO SE COBRA */
+  .billing-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 50px;
+  }
+  .bill-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 30px;
+    position: relative;
+  }
+  .bill-card.primary {
+    background: linear-gradient(180deg, rgba(127,211,194,0.05) 0%, var(--bg-card) 100%);
+    border-color: rgba(127,211,194,0.3);
+  }
+  .bill-card .bc-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .bill-card.primary .bc-label { color: var(--teal); }
+  .bill-card h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .bill-card p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    font-weight: 300;
+  }
+  .bill-card .bc-pay {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    letter-spacing: 1px;
+    color: var(--teal);
+    font-weight: 600;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+
+  /* PRICING · COMPONENTES INDIVIDUALES */
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 36px;
+  }
+  .price-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 28px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  .price-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+  }
+  .price-card .pc-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .price-card .pc-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 18px;
+    line-height: 1.15;
+  }
+  .price-card .pc-amount {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+    background: linear-gradient(135deg, var(--teal), #a8e6cf);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .price-card .pc-amount .currency {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    vertical-align: top;
+    margin-right: 2px;
+    -webkit-text-fill-color: var(--text-muted);
+  }
+  .price-card .pc-period {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+  .price-card .pc-detail {
+    font-size: 0.84rem;
+    color: var(--text);
+    line-height: 1.5;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .price-card .pc-detail strong { color: var(--text-light); }
+
+  /* COMBINACIONES */
+  .combo-table {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .combo-table .ct-header {
+    background: rgba(127,211,194,0.05);
+    padding: 18px 28px;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 700;
+  }
+  .combo-table .ct-header > div:not(:first-child) { text-align: right; }
+
+  .combo-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 16px;
+    padding: 18px 28px;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+    transition: background 0.2s;
+  }
+  .combo-row:last-child { border-bottom: none; }
+  .combo-row:hover { background: rgba(127,211,194,0.03); }
+  .combo-row.featured {
+    background: linear-gradient(90deg, rgba(127,211,194,0.08), rgba(245,158,11,0.05));
+    border-top: 1px solid rgba(127,211,194,0.2);
+    border-bottom: 1px solid rgba(127,211,194,0.2);
+  }
+
+  .combo-name {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    font-weight: 500;
+  }
+  .combo-name .small {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-left: 4px;
+  }
+  .combo-row.featured .combo-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--teal);
+  }
+
+  .combo-sum, .combo-price, .combo-save {
+    text-align: right;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.92rem;
+  }
+  .combo-sum { color: var(--text-dim); text-decoration: line-through; }
+  .combo-price {
+    color: var(--text-light);
+    font-weight: 700;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.4rem;
+  }
+  .combo-row.featured .combo-price {
+    font-size: 1.7rem;
+    background: linear-gradient(135deg, var(--teal), #a8e6cf);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .combo-save {
+    color: var(--orange);
+    font-weight: 600;
+    font-size: 0.8rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* TIMELINE */
+  .tl-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .tl-step {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--teal);
+    border-radius: 8px;
+    padding: 24px 22px;
+  }
+  .tl-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.8rem;
+    color: var(--teal);
+    line-height: 1;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .tl-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .tl-step h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .tl-step p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* CONDICIONES */
+  .cond-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .cond-col {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 30px;
+  }
+  .cond-col h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+  .cond-col.excluded h4 { color: var(--orange); }
+
+  .cond-list { list-style: none; }
+  .cond-list li {
+    padding: 12px 0;
+    padding-left: 22px;
+    position: relative;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    line-height: 1.5;
+  }
+  .cond-list li:last-child { border-bottom: none; }
+  .cond-list li::before {
+    position: absolute;
+    left: 0; top: 12px;
+    font-weight: 700;
+  }
+  .cond-col:not(.excluded) .cond-list li::before { content: '›'; color: var(--teal); }
+  .cond-col.excluded .cond-list li::before { content: '×'; color: var(--orange); }
+  .cond-list li strong { color: var(--text-light); display: block; margin-bottom: 3px; font-weight: 600; font-size: 0.88rem; }
+
+  /* CIERRE */
+  .close {
+    padding: 100px 48px;
+    background: var(--bg-deep);
+    border-top: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .close::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(127,211,194,0.06), transparent 60%);
+    pointer-events: none;
+  }
+  .close-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 50px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .close h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--text-light);
+    line-height: 1.1;
+    margin-bottom: 18px;
+  }
+  .close p {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    max-width: 520px;
+    font-weight: 300;
+  }
+  .close-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px 34px;
+  }
+  .close-row { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .close-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .close-row:first-child { padding-top: 0; }
+  .close-row .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 4px;
+    display: block;
+  }
+  .close-row .val { font-size: 0.94rem; color: var(--text-light); font-weight: 500; }
+  .close-row .val.email { color: var(--teal); }
+
+  .footer { padding: 28px 48px; text-align: center; background: var(--bg); border-top: 1px solid var(--border); }
+  .footer p { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text-dim); letter-spacing: 2px; text-transform: uppercase; }
+  .footer .sep { margin: 0 10px; opacity: 0.4; }
+
+  @media (max-width: 980px) {
+    .hero-title { font-size: 2.6rem; }
+    .section-title { font-size: 2rem; }
+    .comp-grid, .price-grid, .cond-grid, .tl-row, .billing-box { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; gap: 24px; }
+    .about-left { padding-right: 0; border-right: none; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    .services-row { grid-template-columns: 1fr; }
+    .close-inner { grid-template-columns: 1fr; gap: 30px; }
+    .combo-table .ct-header, .combo-row { grid-template-columns: 1fr 1fr; gap: 8px; padding: 14px 16px; font-size: 0.85rem; }
+    .combo-table .ct-header > div:nth-child(2) { display: none; }
+    .combo-row .combo-sum { display: none; }
+    .section { padding: 70px 28px; }
+    .hero { padding: 36px 28px 50px; }
+    .close { padding: 70px 28px; }
+  }
+
+  @media print {
+    body { background: var(--bg); }
+    .section, .comp-card, .price-card, .combo-row, .tl-step { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <span class="brand">EnLínea Solutions</span>
+      <span class="meta">Propuesta · Abril 2026</span>
+    </div>
+
+    <div class="hero-kicker">Propuesta comercial</div>
+    <h1 class="hero-title">
+      Operación digital <span class="accent">integral</span> para Functional Burn.
+    </h1>
+    <p class="hero-lead">
+      <strong>Gestión de ads, retención automatizada, captación y mantenimiento del sitio.</strong> Una sola operación conectada con acceso propio a campañas, tracking y reportería. Sin cargos al arrancar.
+    </p>
+
+    <!-- ABOUT EN LÍNEA -->
+    <div class="about">
+      <div class="about-left">
+        <span class="ae-label">Quiénes somos</span>
+        <h3>EnLínea Solutions</h3>
+        <p>Diseñamos sistemas que automatizan procesos repetitivos en negocios digitales: publicidad, atención, retención y operación interna.</p>
+      </div>
+      <div class="about-right">
+        <span class="ae-label">Otros servicios disponibles</span>
+        <div class="services-row">
+          <div class="svc-item">
+            <h5>Sistemas agenticos a medida</h5>
+            <p>IA que ejecuta tareas complejas: cotizaciones, soporte, gestión de pedidos, calificación de leads.</p>
+          </div>
+          <div class="svc-item">
+            <h5>Bots conversacionales</h5>
+            <p>Atención automática 24/7 en WhatsApp, Instagram y Facebook con escalamiento a humano.</p>
+          </div>
+          <div class="svc-item">
+            <h5>Automatización de procesos</h5>
+            <p>Flujos n8n / Make que conectan herramientas internas: facturación, inventario, RRHH, finanzas.</p>
+          </div>
+          <div class="svc-item">
+            <h5>Publicidad digital</h5>
+            <p>Meta, Google, TikTok, YouTube Ads con tracking server-side y reportería documentada.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-meta-row">
+      <div>
+        <span class="lbl">Cliente</span>
+        <span class="val">Functional Burn</span>
+      </div>
+      <div>
+        <span class="lbl">Modalidad</span>
+        <span class="val">Solo fee mensual · Sin cargos al arrancar</span>
+      </div>
+      <div>
+        <span class="lbl">Fecha</span>
+        <span class="val">22 de abril, 2026</span>
+      </div>
+      <div>
+        <span class="lbl">Validez</span>
+        <span class="val">30 días</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ INCLUYE -->
+<section class="section">
+  <div class="section-inner">
+    <span class="section-label">qué_incluye</span>
+    <h2 class="section-title">Tres componentes <span class="italic">y cómo opera cada uno.</span></h2>
+    <p class="section-lead">Cada item indica claramente <strong>cuándo se dispara</strong>: una vez al armar la operación, en automático según evento, o continuamente cada mes. Los componentes pueden contratarse individualmente o combinados.</p>
+
+    <div class="comp-grid">
+      <!-- COMPONENTE 01 · ADS -->
+      <div class="comp-card c01">
+        <span class="comp-tag">Componente 01</span>
+        <h3 class="comp-name">Gestión de ads</h3>
+        <p class="comp-desc">Publicidad digital con tracking propio y reportería documentada. <strong>Se cobra por plataforma</strong> (Meta, Google, TikTok, YouTube).</p>
+        <ul class="comp-list">
+          <li>
+            <div class="li-when">Setup · al armar</div>
+            <div class="li-title">Pixel + Conversions API</div>
+            <div class="li-desc">Instalación en el sitio para que la plataforma reciba los eventos correctamente.</div>
+          </li>
+          <li>
+            <div class="li-when">Continuo · todo el mes</div>
+            <div class="li-title">Gestión diaria de campañas</div>
+            <div class="li-desc">Ajuste de pujas, presupuestos y rotación de creativos según resultados.</div>
+          </li>
+          <li>
+            <div class="li-when">Continuo · todo el mes</div>
+            <div class="li-title">Audiencias frío, tibio, caliente</div>
+            <div class="li-desc">Lookalikes, intereses y remarketing por nivel de intención.</div>
+          </li>
+          <li>
+            <div class="li-when">Semanal</div>
+            <div class="li-title">Dirección creativa</div>
+            <div class="li-desc">Indicación de qué piezas rotar (la producción audiovisual queda fuera del fee).</div>
+          </li>
+          <li>
+            <div class="li-when">Quincenal + mensual</div>
+            <div class="li-title">Reportes documentados</div>
+            <div class="li-desc">PDF cada 15 días con ajustes y resultados, más uno mensual ejecutivo.</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- COMPONENTE 02 · RETENCIÓN -->
+      <div class="comp-card c02">
+        <span class="comp-tag">Componente 02</span>
+        <h3 class="comp-name">Retención</h3>
+        <p class="comp-desc"><strong>Todos los flujos son automáticos</strong> y se disparan según evento de la suscriptora. Email semanal a la base como extra opcional.</p>
+        <ul class="comp-list">
+          <li>
+            <div class="li-when">Automático · una vez por suscriptora nueva</div>
+            <div class="li-title">Onboarding de bienvenida</div>
+            <div class="li-desc">5 correos durante los primeros 25 días: bienvenida, activación de cuenta, primer entrenamiento, hábitos y aviso pre-renovación.</div>
+          </li>
+          <li>
+            <div class="li-when">Automático · trigger por evento</div>
+            <div class="li-title">Reactivación de inactivas</div>
+            <div class="li-desc">Correo a los 7 días sin abrir la app. WhatsApp al día 14 si no regresa.</div>
+          </li>
+          <li>
+            <div class="li-when">Automático · trigger por evento</div>
+            <div class="li-title">Recuperación de pagos fallidos</div>
+            <div class="li-desc">Correo y WhatsApp cuando falla el cobro mensual, con link para actualizar la tarjeta.</div>
+          </li>
+          <li>
+            <div class="li-when">Automático · trigger por evento</div>
+            <div class="li-title">Win-back de canceladas</div>
+            <div class="li-desc">Encuesta de motivo al cancelar. Ofertas de retorno a los 30 y 60 días.</div>
+          </li>
+          <li>
+            <div class="li-when">Automático · 4 veces por semana</div>
+            <div class="li-title">Recordatorio pre-clase LIVE</div>
+            <div class="li-desc">WhatsApp 15 min antes de cada clase en vivo (a quienes optan por recibirlo).</div>
+          </li>
+          <li>
+            <div class="li-when">Extra opcional · 1 vez por semana</div>
+            <div class="li-title">Email semanal a la base</div>
+            <div class="li-desc">Envío programado a toda la base: tips de entrenamiento, recetas, recordatorios o lo que la marca quiera comunicar esa semana.</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- COMPONENTE 03 · CAPTACIÓN + SITIO -->
+      <div class="comp-card c03">
+        <span class="comp-tag">Componente 03</span>
+        <h3 class="comp-name">Captación + Sitio</h3>
+        <p class="comp-desc">Canales orgánicos adicionales, dashboard central y mantenimiento continuo del sitio web.</p>
+        <ul class="comp-list">
+          <li>
+            <div class="li-when">Activo permanente</div>
+            <div class="li-title">Lead magnet con secuencia</div>
+            <div class="li-desc">Reto gratuito de 5 días a cambio del correo. Secuencia automática de 7 correos hacia conversión.</div>
+          </li>
+          <li>
+            <div class="li-when">Activo permanente</div>
+            <div class="li-title">Programa de referidas</div>
+            <div class="li-desc">Link único por suscriptora. Descuento para ambas al referir. Leaderboard mensual.</div>
+          </li>
+          <li>
+            <div class="li-when">24/7</div>
+            <div class="li-title">WhatsApp Business con bot</div>
+            <div class="li-desc">Bot oficial (Meta Cloud API) responde FAQ. Escala a humano cuando aplica.</div>
+          </li>
+          <li>
+            <div class="li-when">Actualización diaria</div>
+            <div class="li-title">Dashboard unificado</div>
+            <div class="li-desc">Looker Studio con MRR, ROAS, CPA, churn y LTV en una sola vista.</div>
+          </li>
+          <li>
+            <div class="li-when">Continuo · todo el mes</div>
+            <div class="li-title">Mantenimiento del sitio</div>
+            <div class="li-desc">Cambios de copy, reemplazo de imágenes, monitoreo de uptime, correcciones técnicas.</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-line"><hr></div>
+
+<!-- INVERSIÓN -->
+<section class="section">
+  <div class="section-inner">
+    <span class="section-label">inversion</span>
+    <h2 class="section-title">Cómo se cobra <span class="italic">y precio por componente.</span></h2>
+    <p class="section-lead">Solo fee mensual a EnLínea, sin cargos al arrancar. El presupuesto de ads lo paga directamente Functional Burn a cada plataforma.</p>
+
+    <!-- COMO SE COBRA -->
+    <div class="billing-box">
+      <div class="bill-card primary">
+        <div class="bc-label">Pago a EnLínea Solutions</div>
+        <h4>Fee mensual</h4>
+        <p>Único pago por la operación. Sin cargos al inicio, sin cobros ocultos. El monto depende de qué componentes se contraten.</p>
+        <div class="bc-pay">Cobro día 1 de cada mes · Por adelantado</div>
+      </div>
+      <div class="bill-card">
+        <div class="bc-label">Pago a las plataformas</div>
+        <h4>Presupuesto de ads</h4>
+        <p>Functional Burn paga directamente a Meta, Google, TikTok o la plataforma que aplique con su tarjeta. No pasa por EnLínea.</p>
+        <div class="bc-pay">Cargo automático según gasto diario en ads</div>
+      </div>
+    </div>
+
+    <!-- COMPONENTES INDIVIDUALES -->
+    <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; color: var(--text-light); font-weight: 600; margin-bottom: 6px;">Precio por componente individual</h3>
+    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px;">Cada componente puede contratarse por separado. También hay precios especiales por combinación, abajo.</p>
+
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="pc-tag">Componente 01</div>
+        <div class="pc-name">Gestión de ads</div>
+        <div class="pc-amount"><span class="currency">US$</span>450</div>
+        <div class="pc-period">por mes · 1 plataforma</div>
+        <div class="pc-detail">Cada plataforma adicional <strong>+ US$350/mes</strong><br><span style="color: var(--text-muted); font-size: 0.78rem;">Meta, Google, TikTok, YouTube</span></div>
+      </div>
+
+      <div class="price-card">
+        <div class="pc-tag">Componente 02</div>
+        <div class="pc-name">Retención</div>
+        <div class="pc-amount"><span class="currency">US$</span>490</div>
+        <div class="pc-period">por mes</div>
+        <div class="pc-detail">Todos los flujos automatizados<br><span style="color: var(--text-muted); font-size: 0.78rem;">Email + WhatsApp · Email semanal incluido</span></div>
+      </div>
+
+      <div class="price-card">
+        <div class="pc-tag">Componente 03</div>
+        <div class="pc-name">Captación + Sitio</div>
+        <div class="pc-amount"><span class="currency">US$</span>580</div>
+        <div class="pc-period">por mes</div>
+        <div class="pc-detail">Lead magnet, referidas, bot, dashboard<br><span style="color: var(--text-muted); font-size: 0.78rem;">+ Mantenimiento del sitio web</span></div>
+      </div>
+    </div>
+
+    <!-- COMBINACIONES -->
+    <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; color: var(--text-light); font-weight: 600; margin-bottom: 6px; margin-top: 20px;">Combinaciones con descuento</h3>
+    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px;">Cuando se contratan dos o tres componentes, se aplica un descuento automático sobre la suma directa.</p>
+
+    <div class="combo-table">
+      <div class="ct-header">
+        <div>Combinación</div>
+        <div>Suma directa</div>
+        <div>Precio bundle</div>
+        <div>Ahorro</div>
+      </div>
+      <div class="combo-row">
+        <div class="combo-name">Ads + Retención <span class="small">C1 + C2</span></div>
+        <div class="combo-sum">US$940</div>
+        <div class="combo-price">US$890<span style="font-family: 'Inter', sans-serif; font-size: 0.78rem; color: var(--text-muted); font-weight: 400;">/mes</span></div>
+        <div class="combo-save">−US$50/mes</div>
+      </div>
+      <div class="combo-row">
+        <div class="combo-name">Ads + Captación <span class="small">C1 + C3</span></div>
+        <div class="combo-sum">US$1,030</div>
+        <div class="combo-price">US$980<span style="font-family: 'Inter', sans-serif; font-size: 0.78rem; color: var(--text-muted); font-weight: 400;">/mes</span></div>
+        <div class="combo-save">−US$50/mes</div>
+      </div>
+      <div class="combo-row">
+        <div class="combo-name">Retención + Captación <span class="small">C2 + C3</span></div>
+        <div class="combo-sum">US$1,070</div>
+        <div class="combo-price">US$1,020<span style="font-family: 'Inter', sans-serif; font-size: 0.78rem; color: var(--text-muted); font-weight: 400;">/mes</span></div>
+        <div class="combo-save">−US$50/mes</div>
+      </div>
+      <div class="combo-row featured">
+        <div class="combo-name">Operación completa <span class="small">C1 + C2 + C3</span></div>
+        <div class="combo-sum">US$1,520</div>
+        <div class="combo-price">US$1,400<span style="font-family: 'Inter', sans-serif; font-size: 0.78rem; color: var(--text-muted); font-weight: 400;">/mes</span></div>
+        <div class="combo-save">−US$120/mes</div>
+      </div>
+    </div>
+
+    <div class="platforms-note">
+      <strong>Nota sobre plataformas:</strong> el Componente 01 incluye 1 plataforma publicitaria a elección. Cada plataforma adicional se suma como add-on de <strong>US$350/mes</strong>. Ejemplo: si se contrata "Operación completa" con Meta + Google = US$1,400 + US$350 = US$1,750/mes.
+    </div>
+  </div>
+</section>
+
+<div class="divider-line"><hr></div>
+
+<!-- TIMELINE -->
+<section class="section">
+  <div class="section-inner">
+    <span class="section-label">cronograma</span>
+    <h2 class="section-title">Del arranque al primer reporte, <span class="italic">cuatro semanas.</span></h2>
+
+    <div class="tl-row">
+      <div class="tl-step">
+        <div class="tl-num">01</div>
+        <span class="tl-tag">Semana 1</span>
+        <h4>Arranque y auditoría</h4>
+        <p>Recepción de accesos y auditoría técnica completa de las cuentas existentes.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-num">02</div>
+        <span class="tl-tag">Semana 2</span>
+        <h4>Setup de infraestructura</h4>
+        <p>Pixel, Conversions API, audiencias y flujos automatizados configurados.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-num">03</div>
+        <span class="tl-tag">Semana 3</span>
+        <h4>Campañas y flujos activos</h4>
+        <p>Primera ronda de campañas live, automatizaciones disparando en producción.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-num">04</div>
+        <span class="tl-tag">Semana 4</span>
+        <h4>Primer reporte entregable</h4>
+        <p>Reporte quincenal con resultados y plan del siguiente ciclo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-line"><hr></div>
+
+<!-- CONDICIONES -->
+<section class="section">
+  <div class="section-inner">
+    <span class="section-label">condiciones</span>
+    <h2 class="section-title">Qué entra <span class="italic">y qué queda afuera.</span></h2>
+
+    <div class="cond-grid">
+      <div class="cond-col">
+        <h4>// términos comerciales</h4>
+        <ul class="cond-list">
+          <li><strong>Sin cargos al arrancar</strong>Solo fee mensual. Sin cobros por implementación ni por setup.</li>
+          <li><strong>Fee mensual por adelantado</strong>Cobro día 1 de cada mes. Primer mes prorrateado si arranca a mitad de mes.</li>
+          <li><strong>Compromiso mínimo 3 meses</strong>A partir del mes 4, mes a mes con 15 días de aviso para terminar.</li>
+          <li><strong>Cambio de plan flexible</strong>Sumar o quitar componentes desde el mes siguiente al aviso.</li>
+          <li><strong>Ad spend separado</strong>Functional Burn paga directamente a las plataformas con su tarjeta.</li>
+          <li><strong>Facturación</strong>EnLínea Solutions. Precios en dólares americanos.</li>
+        </ul>
+      </div>
+
+      <div class="cond-col excluded">
+        <h4>// fuera del alcance</h4>
+        <ul class="cond-list">
+          <li><strong>Producción audiovisual</strong>Grabación, edición y postproducción. Cotizable aparte.</li>
+          <li><strong>Gestión de comunidad</strong>DMs personales, moderación de comentarios, contenido orgánico.</li>
+          <li><strong>Desarrollo de la app móvil</strong>Bugs, releases, integración del SDK. Queda con el equipo de la app.</li>
+          <li><strong>Licencias de herramientas</strong>Klaviyo, WhatsApp API, apps de Shopify. Cuenta del cliente.</li>
+          <li><strong>Rediseño completo del sitio</strong>Mantenimiento sí en Componente 03. Rediseño es proyecto aparte.</li>
+          <li><strong>Otras plataformas no listadas</strong>LinkedIn Ads, Pinterest, X/Twitter Ads. Cotizable como add-on.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section class="close">
+  <div class="close-inner">
+    <div>
+      <span class="section-label">próximo_paso</span>
+      <h2>Al confirmar los componentes, <span class="italic">se coordina el arranque.</span></h2>
+      <p>La aceptación se formaliza por correo o mensaje escrito indicando los componentes elegidos. Con la confirmación, se envía el checklist de accesos y se agenda el arranque dentro de los 5 días hábiles siguientes.</p>
+    </div>
+
+    <div class="close-box">
+      <div class="close-row">
+        <span class="lbl">Emite</span>
+        <span class="val">EnLínea Solutions · Juan David Valdés</span>
+      </div>
+      <div class="close-row">
+        <span class="lbl">Contacto</span>
+        <span class="val email">jvaldes@enlineasolutions.com</span>
+      </div>
+      <div class="close-row">
+        <span class="lbl">Validez</span>
+        <span class="val">30 días desde emisión</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>EnLínea Solutions <span class="sep">·</span> Propuesta Functional Burn <span class="sep">·</span> 2026</p>
+</footer>
+
+</body>
+</html>
